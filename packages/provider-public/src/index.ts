@@ -82,6 +82,7 @@ const CRYPTO_ALIASES: Record<string, string> = {
   AVAX: 'AVAX-USD',
   LINK: 'LINK-USD',
   LTC: 'LTC-USD',
+  XNO: 'XNO-USD',
 }
 
 /** Normalise the symbols people actually type onto Yahoo's spelling. */
@@ -90,7 +91,8 @@ export function normaliseSymbol(raw: string): string {
   if (symbol.length === 0) throw new Error('symbol is empty')
   if (symbol.length > 24) throw new Error(`symbol is implausibly long: ${raw}`)
   if (symbol.includes('/')) symbol = symbol.replace('/', '-')
-  if (symbol.endsWith('USDT')) symbol = `${symbol.slice(0, -4)}-USD`
+  // `BTCUSDT` and `BTC/USDT` (now `BTC-USDT`) both land on `BTC-USD`, not `BTC--USD`.
+  if (symbol.endsWith('USDT')) symbol = `${symbol.slice(0, -4).replace(/-$/, '')}-USD`
   if (CRYPTO_ALIASES[symbol] !== undefined) return CRYPTO_ALIASES[symbol]!
   // Six letters that are two known fiat codes is an FX pair, not a ticker.
   if (/^[A-Z]{6}$/.test(symbol) && isFiatPair(symbol)) return `${symbol}=X`
