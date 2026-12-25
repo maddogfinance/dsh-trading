@@ -271,6 +271,13 @@ npm i futu-api@10.9   # must match your OpenD's version line
 `symbols` is the catalogue `list_symbols` reports; any symbol OpenD knows can
 still be typed straight into the chart column.
 
+### Attention: how much a symbol is talked about
+
+`@dsh-trading/tool-attention` adds one read-only tool, `get_attention`: daily
+mentions and a sentiment index for a symbol, next to its usual level. It needs an
+AssetFeed API key and is not part of the bundle; setup is in
+[packages/tool-attention](./packages/tool-attention/README.md).
+
 ### The Market Analyst preset
 
 `presets/analyst/` is an agent preset that turns the raw tools into a structured
